@@ -1,0 +1,425 @@
+.summary-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.summary-loading-container,
+.summary-error-container {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header Banner */
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+}
+
+.summary-header-main {
+  flex: 1;
+  min-width: 280px;
+}
+
+.summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  background: rgba(217, 164, 91, 0.12);
+  border: 1px solid rgba(217, 164, 91, 0.3);
+  border-radius: var(--radius-full);
+  color: var(--accent);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.summary-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.summary-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 650px;
+}
+
+/* Percentile Badge Card */
+.percentile-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.percentile-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(217, 164, 91, 0.15);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.percentile-number {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.percentile-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Weakness Callout */
+.weakness-callout-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(217, 164, 91, 0.08) 100%);
+  border: 1px solid rgba(217, 164, 91, 0.3);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+}
+
+.callout-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-width: 280px;
+}
+
+.callout-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.callout-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.callout-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.callout-btn {
+  white-space: nowrap;
+}
+
+/* Metrics Grid */
+.summary-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+}
+
+.metric-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-icon {
+  color: var(--text-muted);
+}
+
+.metric-icon.accent-icon {
+  color: var(--accent);
+}
+
+.metric-icon.streak-icon {
+  color: #ff884d;
+}
+
+.metric-icon.success-icon {
+  color: #5ac284;
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.metric-value.accent-text {
+  color: var(--accent);
+}
+
+.metric-value.streak-text {
+  color: #ff884d;
+}
+
+.metric-value.domain-text {
+  font-size: 1.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metric-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* Leaderboard Section */
+.leaderboard-section,
+.topics-breakdown-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-icon {
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-subtitle-counter {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.leaderboard-card,
+.breakdown-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.leaderboard-table-wrapper {
+  overflow-x: auto;
+}
+
+.leaderboard-table,
+.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table th,
+.breakdown-table th {
+  padding: 0.875rem 1.25rem;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+
+.leaderboard-table td,
+.breakdown-table td {
+  padding: 1rem 1.25rem;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.leaderboard-row:hover,
+.breakdown-row:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.current-user-row {
+  background-color: rgba(217, 164, 91, 0.08) !important;
+}
+
+.rank-medal {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rank-number {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.player-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player-name {
+  font-weight: 600;
+}
+
+.you-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--bg-main);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+.table-acc-pill {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tier-tag {
+  font-size: 11px;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.tier-tag.master {
+  background: rgba(217, 164, 91, 0.2);
+  color: var(--accent);
+  border: 1px solid rgba(217, 164, 91, 0.4);
+}
+
+.tier-tag.expert {
+  background: rgba(90, 194, 132, 0.2);
+  color: #5ac284;
+}
+
+.tier-tag.scholar {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+/* Topic Breakdown */
+.topic-name-cell strong {
+  font-weight: 600;
+}
+
+.acc-badge {
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+}
+
+.acc-badge.acc-high {
+  background: rgba(90, 194, 132, 0.15);
+  color: #5ac284;
+}
+
+.acc-badge.acc-med {
+  background: rgba(217, 164, 91, 0.15);
+  color: var(--accent);
+}
+
+.acc-badge.acc-low {
+  background: rgba(255, 107, 107, 0.15);
+  color: #ff6b6b;
+}
+
+.status-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.status-tag.mastered {
+  color: #5ac284;
+  background: rgba(90, 194, 132, 0.1);
+}
+
+.status-tag.needs-work {
+  color: var(--accent);
+  background: rgba(217, 164, 91, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.status-tag.needs-work:hover {
+  background: var(--accent);
+  color: var(--bg-main);
+}
